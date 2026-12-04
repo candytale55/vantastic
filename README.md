@@ -1,55 +1,54 @@
 # Vantastic!
 
-Vantastic! es una SPA hecha con React para explorar y reservar furgonetas camper de estilo vintage. La app permite ver la home, navegar por la flota, filtrar vans por tipo, guardar favoritas, entrar al detalle de cada van y completar un formulario de reserva.
+[¿Quieres leer este README en español?](./README.es.md)
 
-El proyecto forma parte de una entrega de React del Master en FullStack Development. La prioridad es demostrar arquitectura frontend, rutas, estado, contexto, hooks, consumo de API mock, formulario validado y una interfaz responsive.
+Vantastic! is a React single-page app for browsing and booking vintage-style camper vans. You can explore the home page and fleet, filter vans by type, save favorites, view individual van details, and fill out a booking form.
 
-## Documentacion
+The project is a React assignment for a master's program in Full Stack Development. It demonstrates frontend architecture, routing, state management, context, hooks, integration with a mock API, form validation, and responsive design.
 
-- [Notas de desarrollo](./docs/dev-notes.md): mapa tecnico del proyecto, flujo de datos y decisiones importantes.
-- [Justificacion de requisitos](./docs/justificacion-requisitos.md): relacion entre los requisitos de la entrega y su implementacion.
-- [Mejoras después de la revisión](./docs/cambios-despues-feedback.md): registro de las mejoras aplicadas tras el feedback del profesor, sus objetivos, evidencias y la cobertura de tests incorporada posteriormente.
+## Documentation
+
+- [Development notes](./docs/dev-notes.md) cover the project architecture, data flow, and key decisions.
+- [Requirements rationale](./docs/justificacion-requisitos.md) explains how the implementation meets the assignment requirements.
+- [Improvements after review](./docs/cambios-despues-feedback.md) documents the changes made in response to instructor feedback, their goals and supporting evidence, and the test coverage added afterward.
 
 ## Quick Start
 
-Requisitos:
+You'll need Node.js 22.12 or later and npm.
 
-- Node.js 22.12 o superior.
-- npm.
-
-Instalacion:
+Install dependencies.
 
 ```bash
 npm install
 ```
 
-Servidor local:
+Start the local development server.
 
 ```bash
 npm run dev
 ```
 
-Despues abre la URL que indique Vite, normalmente `http://localhost:5173`.
+Open the URL Vite prints, usually `http://localhost:5173`.
 
-Build de produccion:
+Create a production build.
 
 ```bash
 npm run build
 ```
 
-Preview del build:
+Preview the production build.
 
 ```bash
 npm run preview
 ```
 
-Tests unitarios:
+Run the unit tests.
 
 ```bash
 npm test
 ```
 
-Para ejecutar los tests mientras desarrollas:
+Run the tests in watch mode while developing.
 
 ```bash
 npm run test:watch
@@ -59,73 +58,73 @@ npm run test:watch
 
 - React 19
 - Vite 7
-- Vitest 5, React Testing Library y JSDOM
+- Vitest 5, React Testing Library, and JSDOM
 - React Router DOM 7
 - React Hook Form
-- MirageJS para simular la API
-- Tailwind CSS 3 y CSS modular por secciones
-- Lucide React para iconos
+- MirageJS for the mock API
+- Tailwind CSS 3 and CSS organized by app section
+- Lucide React for icons
 
-## Funcionalidades principales
+## Main Features
 
-- Home responsive con Hero, preview de flota, galeria, newsletter, About y testimonios.
-- Catalogo de vans con filtros por tipo, filtro de favoritas y reset total.
-- Tarjetas de van reutilizables con boton de favoritos.
-- Detalle de van con imagen, descripcion, precio, etiqueta de tipo, especificaciones, valoraciones y formulario.
-- Formulario de reserva dividido por responsabilidades, con validacion, ciudades desde API mock y modal de confirmacion accesible.
-- Indicadores de carga accesibles para el catalogo, el detalle y las ciudades del formulario.
-- Estado global de favoritos con Context API.
-- Navegacion por rutas y enlaces con hash a secciones de la home.
-- Pagina 404 para rutas inexistentes.
+- Responsive home page with a hero, fleet preview, gallery, newsletter, About section, and testimonials.
+- Van catalog with filters for van type and favorites, plus an option to clear all filters.
+- Reusable van cards with a favorites button.
+- Van details page with an image, description, price, type badge, specifications, ratings, and a booking form.
+- Booking form with dedicated components, validation, a city list from the mock API, and an accessible confirmation dialog.
+- Accessible loading indicators for the catalog, van details, and booking form city list.
+- Global favorites state managed with the Context API.
+- Route-based navigation and hash links to home page sections.
+- A 404 page for unknown routes.
 
 ## Screenshots
 
-| Seccion | Widescreen | Mobile |
+| Section | Widescreen | Mobile |
 | --- | --- | --- |
 | Home | ![Home Widescreen Screenshot](./docs/shots/scsh-home-page-wide.png) | ![Home Mobile Screenshot](./docs/shots/scsh-home-page-mobile.png) |
 | Vans | ![Vans Widescreen Screenshot](./docs/shots/scsh-vans-page-wide.png) | ![Vans Mobile Screenshot](./docs/shots/scsh-vans-page-mobile.png) |
 | VanDetail | ![VanDetail Widescreen Screenshot](./docs/shots/scsh-vandetails-wide.png) | ![VanDetail Mobile Screenshot](./docs/shots/scsh-vandetails-mobile.png) |
 
-## Estructura
+## Project Structure
 
 ```text
 public/
-`-- images/       # Recursos estáticos accesibles mediante /images/...
+`-- images/       # Static assets available at /images/...
 
 src/
-|-- api/          # MirageJS: datos y endpoints mock
+|-- api/          # MirageJS mock data and endpoints
 |-- components/   # Layout, Header, Footer, VanCard, BookingForm, Heart
-|   `-- booking/  # Campos de reserva y modal de confirmacion
-|-- context/      # FavoritesContext y hook useFavorites
-|-- hooks/        # useFetch para peticiones
+|   `-- booking/  # Booking fields and confirmation dialog
+|-- context/      # FavoritesContext and the useFavorites hook
+|-- hooks/        # useFetch for API requests
 |-- pages/        # Home, Vans, VanDetail, NotFound
 |-- pages/sections/
-|   |-- Home*     # Secciones de la home
-|   |-- VanSpecs  # Contenido de specs reutilizable
+|   |-- Home*     # Home page sections
+|   |-- VanSpecs  # Reusable van specifications
 |   `-- VanRatings
-|-- styles/       # CSS organizado por area de la app
-|-- test/         # Configuracion y utilidades compartidas de test
-|-- utils/        # Filtros y utilidades pequenas
-|-- App.jsx       # Rutas
-`-- main.jsx      # Entrada de React y providers globales
+|-- styles/       # CSS organized by app section
+|-- test/         # Shared test setup and utilities
+|-- utils/        # Filters and small utilities
+|-- App.jsx       # Routes
+`-- main.jsx      # React entry point and global providers
 ```
 
-## Archivos clave
+## Key Files
 
-- `src/main.jsx`: monta React, activa `BrowserRouter`, arranca MirageJS y envuelve la app con favoritos.
-- `src/App.jsx`: define rutas principales y rutas anidadas del detalle de van.
-- `src/api/server.js`: crea la API mock con vans, specs, ratings y locations.
-- `src/hooks/useFetch.jsx`: centraliza carga de datos, loading y errores.
-- `src/context/FavoritesContext.jsx`: comparte favoritos entre catalogo, tarjetas y detalle.
-- `src/pages/Vans.jsx`: lee filtros desde la URL y muestra el catalogo filtrado.
-- `src/pages/VanDetail.jsx`: muestra detalle de van y conecta el CTA con el formulario.
-- `src/components/BookingForm.jsx`: coordina la carga de ciudades, el envio, las fechas dependientes y el modal de exito.
-- `src/components/booking/`: separa campos de contacto, datos de alquiler, mensajes de error y confirmacion para mantener las reglas cerca de cada input.
-- `src/test/`: configura los tests y aporta el render con Router y favoritos.
+- `src/main.jsx` mounts React, enables `BrowserRouter`, starts MirageJS, and wraps the app in the favorites provider.
+- `src/App.jsx` defines the main routes and nested routes for the van details page.
+- `src/api/server.js` creates the mock API for vans, specifications, ratings, and locations.
+- `src/hooks/useFetch.jsx` handles data fetching, loading states, and errors in one place.
+- `src/context/FavoritesContext.jsx` shares favorites across the catalog, van cards, and van details page.
+- `src/pages/Vans.jsx` reads filters from the URL and displays the filtered catalog.
+- `src/pages/VanDetail.jsx` displays the van details and connects the booking button to the form.
+- `src/components/BookingForm.jsx` coordinates loading the city list, submitting the form, handling dependent dates, and showing the confirmation dialog.
+- `src/components/booking/` contains separate components for contact fields, rental details, error messages, and confirmation, keeping validation rules close to each input.
+- `src/test/` configures the test suite and provides a helper that renders components with the router and favorites provider.
 
-## Estado actual
+## Project Checks
 
-El proyecto se valida con:
+Run the following commands to verify the project.
 
 ```bash
 npm test
