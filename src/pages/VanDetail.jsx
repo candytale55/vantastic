@@ -16,12 +16,13 @@ export default function VanDetail() {
   const bookingSectionRef = useRef(null)
   const firstBookingInputRef = useRef(null)
 
-  const { data, loading, error } = useFetch(`/api/vans/${params.id}`)
+  const { data, loading, error, errorStatus } = useFetch(`/api/vans/${params.id}`)
 
   const { favorites, toggleFavorite } = useFavorites()
   const isFavorite = favorites.includes(params.id)
 
   if (loading) return <LoadingIndicator message="Cargando furgoneta..." className="page-loading-indicator" />
+  if (errorStatus === 404) return <NotFound />
   if (error) return <h2>Hubo un error:{error}</h2>
   if (!data?.van) return <NotFound />
 
