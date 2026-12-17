@@ -4,6 +4,8 @@ Vantastic! es una SPA hecha con React para explorar y reservar furgonetas camper
 
 El proyecto forma parte de una entrega de React del Master en FullStack Development. La prioridad es demostrar arquitectura frontend, rutas, estado, contexto, hooks, consumo de API mock, formulario validado y una interfaz responsive.
 
+Las reservas se simulan en el navegador. La aplicación no envía ni guarda los datos del formulario. Los favoritos se conservan en memoria hasta que se recarga la página.
+
 ## Documentacion
 
 - [Notas de desarrollo](./docs/dev-notes.md): mapa tecnico del proyecto, flujo de datos y decisiones importantes.
@@ -20,7 +22,7 @@ Requisitos:
 Instalacion:
 
 ```bash
-npm install
+npm ci
 ```
 
 Servidor local:

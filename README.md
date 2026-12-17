@@ -6,6 +6,8 @@ Vantastic! is a React single-page app for browsing and booking vintage-style cam
 
 The project is a React assignment for a master's program in Full Stack Development. It demonstrates frontend architecture, routing, state management, context, hooks, integration with a mock API, form validation, and responsive design.
 
+Bookings are simulated in the browser. The app does not send or store booking details. Favorites stay in memory until you reload the page.
+
 ## Documentation
 
 - [Development notes](./docs/dev-notes.md) cover the project architecture, data flow, and key decisions.
@@ -19,7 +21,7 @@ You'll need Node.js 22.12 or later and npm.
 Install dependencies.
 
 ```bash
-npm install
+npm ci
 ```
 
 Start the local development server.
