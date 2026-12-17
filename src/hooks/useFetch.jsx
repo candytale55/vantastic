@@ -16,12 +16,19 @@ export default function useFetch(url) {
         async function fetchData() {
             try {
                 const response = await fetch(url);
+                if (!response.ok) {
+                    if (!ignoreResult) {
+                        setError({ message: `HTTP ${response.status}`, status: response.status });
+                    }
+                    return;
+                }
+
                 const cleanedData = await response.json();
 
                 if (!ignoreResult) setData(cleanedData);
 
             } catch (err) {
-                if (!ignoreResult) setError(err.message);
+                if (!ignoreResult) setError({ message: err.message });
                 
             } finally {
                 if (!ignoreResult) setLoading(false);
@@ -36,5 +43,5 @@ export default function useFetch(url) {
     }, [url]);
 
 
-    return {data, loading, error};
+    return { data, loading, error: error?.message ?? null, errorStatus: error?.status ?? null };
 }
