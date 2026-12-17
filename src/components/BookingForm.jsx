@@ -7,6 +7,13 @@ import BookingSuccessModal from './booking/BookingSuccessModal.jsx'
 import ContactFields from './booking/ContactFields.jsx'
 import RentalFields from './booking/RentalFields.jsx'
 
+function formatLocalDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
 export default function BookingForm({ firstInputRef }) {
     const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
     const closeModalButtonRef = useRef(null);
@@ -21,7 +28,7 @@ export default function BookingForm({ firstInputRef }) {
         control,
         name: "pickupDate"
     });
-    const today = new Date().toISOString().split('T')[0];
+    const today = formatLocalDate(new Date());
 
     const submit = () => {
         reset();
